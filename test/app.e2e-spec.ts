@@ -16,11 +16,15 @@ describe('AppController (e2e)', () => {
     await app.init();
   });
 
-  it('/ (GET)', () => {
+  it('/api/v1/hello/:id (GET)', () => {
     return request(app.getHttpServer())
-      .get('/')
+      .get('/api/v1/hello/1?quantity=5')
       .expect(200)
-      .expect('Hello World!');
+      .expect({
+        phrase: 'Hello World! You sent id: 1 and quantity: 5',
+        id: '1',
+        quantity: 5,
+      });
   });
 
   afterEach(async () => {

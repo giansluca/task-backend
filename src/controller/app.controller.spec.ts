@@ -15,8 +15,11 @@ describe('AppController', () => {
   });
 
   describe('root', () => {
-    it('should return "Hello World!"', () => {
-      expect(appController.getHello()).toBe('Hello World!');
+    it('should return a HelloResponse with id and quantity', () => {
+      const result = appController.getHello('1', 5);
+      expect(result.id).toBe('1');
+      expect(result.quantity).toBe(5);
+      expect(result.phrase).toBe('Hello World! You sent id: 1 and quantity: 5');
     });
   });
 });
