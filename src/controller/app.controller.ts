@@ -1,4 +1,4 @@
-import { Controller, Get } from '@nestjs/common';
+import { Controller, Get, Param, ParseIntPipe, Query } from '@nestjs/common';
 import { AppService } from '../service/app.service';
 import { HelloResponse } from './dto/hello.response';
 
@@ -6,10 +6,12 @@ import { HelloResponse } from './dto/hello.response';
 export class AppController {
   constructor(private readonly appService: AppService) {}
 
-  @Get('hello')
-  getHello(): HelloResponse {
-    const helloContent = this.appService.getHello();
-
-    return { result: helloContent };
+  @Get('hello/:id')
+  getHello(
+    @Param('id') id: String, 
+    @Query('quantity', ParseIntPipe) quantity: Number): HelloResponse {
+    
+    const response = this.appService.getHello(id, quantity);
+    return response;
   }
 }

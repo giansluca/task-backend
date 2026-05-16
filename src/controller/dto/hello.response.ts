@@ -1,3 +1,5 @@
 export class HelloResponse {
-  result!: string;
+  phrase!: String;
+  id!: String;
+  quantity!: Number;
 }
