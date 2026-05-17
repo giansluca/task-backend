@@ -8,8 +8,8 @@ export class AppController {
 
   @Get('hello/:id')
   getHello(
-    @Param('id') id: String, 
-    @Query('quantity', ParseIntPipe) quantity: Number): HelloResponse {
+    @Param('id') id: string, 
+    @Query('quantity', ParseIntPipe) quantity: number): HelloResponse {
     
     const response = this.appService.getHello(id, quantity);
     return response;

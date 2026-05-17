@@ -24,6 +24,13 @@ describe('AppController (e2e)', () => {
         phrase: 'Hello World! You sent id: 1 and quantity: 5',
         id: '1',
         quantity: 5,
+        hooks: [
+          { size: 16 },
+          { size: 17 },
+          { size: 18 },
+          { size: 19 },
+          { size: 20 },
+        ],
       });
   });
 

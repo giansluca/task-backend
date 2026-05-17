@@ -1,5 +1,10 @@
+export class Hook {
+  size: number = 16;
+}
+
 export class HelloResponse {
-  phrase!: String;
-  id!: String;
-  quantity!: Number;
+  phrase!: string;
+  id!: string;
+  quantity!: number;
+  hooks: Hook[] = [];
 }
